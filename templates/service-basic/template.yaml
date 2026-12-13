@@ -1,0 +1,14 @@
+apiVersion: idp/v1
+kind: Template
+metadata:
+  name: service-basic
+  description: Minimal web service with health check, Dockerfile, CI and catalog entry.
+spec:
+  parameters:
+    - name: name
+      description: Service name (lowercase, dashes)
+      required: true
+    - name: owner
+      description: Owning person or team
+      required: true
+  # The portal will copy skeleton/ and replace {{ name }} and {{ owner }}.

@@ -1,0 +1,8 @@
+apiVersion: idp/v1
+kind: Service
+metadata:
+  name: {{ name }}
+  owner: {{ owner }}
+spec:
+  lifecycle: experimental
+  template: service-basic
