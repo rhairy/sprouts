@@ -16,28 +16,30 @@ Built in small phases. Each phase should end with something that works end to en
 - [ ] Finish `templates/service-basic` (a tiny web service with a Dockerfile, health check and README)
 - [ ] `idp new service <name>`: render a template and register it in the catalog
 
-## Phase 3: CI/CD
-- [ ] A reusable GitHub Actions workflow: lint, test, build image
-- [ ] Templates use it by default, so every new service gets CI for free
+## Phase 3: Build & test pipeline (local CI)
+- [ ] `idp build <service>`: lint, run tests and build the container image on your machine
+- [ ] Templates include what `idp build` needs, so every new service gets it for free
+- [ ] Optional: run it automatically from a git pre-push hook
 
-## Phase 4: Environments
-- [ ] Define `dev` and `prod` environments
-- [ ] Deploy a templated service to `dev` automatically on merge
-- [ ] Infrastructure-as-code for one shared resource (e.g. a Postgres database) via Terraform or OpenTofu
+## Phase 4: Environments & local deploys
+- [ ] Define local `dev` and `prod` environments, each its own Docker Compose project with its own network and ports
+- [ ] `idp deploy <service> --env dev`: build if needed, then start or update the service in that environment
+- [ ] `idp status` / `idp logs <service>`: see what's running where
+- [ ] Self-service infrastructure: `idp provision postgres --for <service>` adds a database container and hands the service its connection details
 
 ## Phase 5: Secrets
-- [ ] Choose a store (start: GitHub Actions secrets or SOPS; later: Vault or a cloud secret manager)
-- [ ] Inject secrets into deployed services without them ever living in git in plain text
+- [ ] A local secret store outside git (start: per-environment files under `~/.sprouts/secrets/`; later: SOPS with a local `age` key)
+- [ ] `idp secret set <service> <KEY>`; secrets are injected into containers at deploy time, never written into the repo
 
 ## Phase 6: Observability
 - [ ] Standard structured logging in the template
-- [ ] Metrics + dashboards (Prometheus + Grafana) and a basic alert
+- [ ] A local observability stack in Compose: Prometheus (metrics), Loki (logs), Grafana (dashboards) and a basic alert
 - [ ] Link each catalog entry to its dashboards
 
 ## Phase 7: Portal
 - [ ] `idp` CLI covers: list services, create service, show a service's status, links, owner
-- [ ] Optional: a web UI, or try running Backstage on top of the catalog to compare
+- [ ] Optional: a small local web UI, or try running Backstage on top of the catalog to compare
 
 ## Phase 8: Guardrails & scorecards
-- [ ] Policies (e.g. "prod deploys need a passing CI run")
+- [ ] Policies (e.g. "`prod` deploys need a passing `idp build`")
 - [ ] Scorecards: rate each service on docs, tests, alerts, ownership

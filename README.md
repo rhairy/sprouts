@@ -12,6 +12,8 @@ The key idea is **self-service with guardrails**: developers can do things thems
 
 Popular examples: [Backstage](https://backstage.io) (Spotify's open-source portal), Port, Humanitec, Cortex. Most companies glue several tools together. That's what we'll do here, in a small, understandable way.
 
+**Sprouts runs entirely on your own machine** and deploys services to it with Docker Compose. No cloud account needed. You need Docker and Python 3.12+.
+
 ## The pieces an IDP covers
 
 | Area | The question it answers | In this repo |

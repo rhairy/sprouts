@@ -1,3 +1,3 @@
 # CI/CD
 
-Reusable pipeline definitions (planned: GitHub Actions reusable workflows) that every templated service uses: lint, test, build a container image, deploy to an environment.
+The "build, test, ship" pipeline. In Sprouts it runs on your machine: `idp build <service>` lints, runs tests and builds the container image, and `idp deploy` ships the image to a local environment. Hosted CI (like GitHub Actions) does the same job on a server; that can be added later.
