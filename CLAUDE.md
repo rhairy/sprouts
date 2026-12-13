@@ -22,5 +22,6 @@ Flow: portal renders a template, which produces a new repo and a catalog entry; 
 ## Working on it
 
 - Follow the phase order in `ROADMAP.md` (catalog, then templates, CI/CD, environments, secrets, observability, portal, guardrails) and tick its checkboxes as phases land.
-- Still undecided: the portal language (Python or Go is suggested) and the runtime (`kind` or Docker Compose). Ask before choosing.
+- Language is Python (3.12+), runtime is Docker Compose; see `docs/decisions/0001-python-and-docker-compose.md`. Readability and ease of extension beat cleverness: small modules, type hints, few dependencies, no frameworks without a clear need. New platform pieces should be pluggable (a new template or catalog field should not need portal code changes where avoidable).
+- Record significant choices as a new numbered file in `docs/decisions/`.
 - `docs/what-is-an-idp.md` is the conceptual reference. Keep it and the README's area table in step with the layout.

@@ -2,12 +2,12 @@
 
 Built in small phases. Each phase should end with something that works end to end, however tiny, so every piece is understood before the next one is added.
 
-## Phase 0: Understand (now)
+## Phase 0: Understand (done)
 - [x] Write down what an IDP is and what each piece does (`README.md`, `docs/what-is-an-idp.md`)
-- [ ] Pick a primary language for the portal CLI (suggestion: Python or Go)
-- [ ] Pick where things will run for learning (suggestion: a local Kubernetes cluster via `kind`, or plain Docker Compose to start)
+- [x] Pick a language: **Python** (see `docs/decisions/0001-python-and-docker-compose.md`)
+- [x] Pick a runtime: **Docker Compose** on your own machine to start; Kubernetes (`kind`) is a later, optional step
 
-## Phase 1: Catalog
+## Phase 1: Catalog (next)
 - [ ] Define a catalog entry format (`catalog/schema.yaml`)
 - [ ] Add 2–3 example services
 - [ ] Validate entries in CI (every service has an owner, a lifecycle, a repo link)
