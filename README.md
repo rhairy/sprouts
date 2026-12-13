@@ -72,4 +72,14 @@ See [ROADMAP.md](ROADMAP.md). Short version: start with a catalog and one templa
 
 ## Status
 
-Day zero. Mostly explanations and empty folders with READMEs describing what will go in each.
+Phase 1 (the service catalog) works. Try it:
+
+```
+python3 -m venv .venv && .venv/bin/pip install -e '.[dev]'
+source .venv/bin/activate
+idp services list
+idp service show greeter-web
+idp catalog validate
+```
+
+Setup details are in [portal/README.md](portal/README.md).

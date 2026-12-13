@@ -7,12 +7,13 @@ Built in small phases. Each phase should end with something that works end to en
 - [x] Pick a language: **Python** (see `docs/decisions/0001-python-and-docker-compose.md`)
 - [x] Pick a runtime: **Docker Compose** on your own machine to start; Kubernetes (`kind`) is a later, optional step
 
-## Phase 1: Catalog (next)
-- [ ] Define a catalog entry format (`catalog/schema.yaml`)
-- [ ] Add 2–3 example services
-- [ ] Validate entries in CI (every service has an owner, a lifecycle, a repo link)
+## Phase 1: Catalog (done)
+- [x] Define a catalog entry format (documented in `catalog/README.md`, enforced by `portal/idp/catalog.py`)
+- [x] Add 2–3 example services
+- [x] Validate entries automatically (`idp catalog validate`, run by the git pre-commit hook)
+- [x] `idp services list` and `idp service show <name>`
 
-## Phase 2: Scaffolding (the "golden path")
+## Phase 2: Scaffolding (the "golden path") (next)
 - [ ] Finish `templates/service-basic` (a tiny web service with a Dockerfile, health check and README)
 - [ ] `idp new service <name>`: render a template and register it in the catalog
 

@@ -1,0 +1,11 @@
+apiVersion: idp/v1
+kind: Service
+metadata:
+  name: nightly-report
+  description: Example scheduled job that summarizes what greeter-web served.
+  owner: randy
+  tags: [example, job]
+spec:
+  lifecycle: experimental
+  environments: [dev]
+  dependsOn: [greeter-web]

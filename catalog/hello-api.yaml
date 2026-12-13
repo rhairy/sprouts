@@ -1,0 +1,16 @@
+# An example catalog entry. Every service in Sprouts has one file like this.
+apiVersion: idp/v1
+kind: Service
+metadata:
+  name: hello-api              # lowercase-with-dashes; must match the file name
+  description: A tiny example web API used to try out the platform.
+  owner: randy                 # required: who to ask about this service
+  tags: [example, python]
+spec:
+  lifecycle: experimental      # experimental | production | deprecated
+  template: service-basic      # which golden-path template created it
+  environments: [dev]          # where it's deployed: dev, prod
+  dependsOn: []                # other catalog services it calls
+  links:
+    docs: ""
+    dashboard: ""

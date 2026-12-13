@@ -1,0 +1,5 @@
+#!/bin/sh
+# Sprouts' local "CI" for the catalog: refuse a commit if any catalog file is invalid.
+# Turn it on once per clone with:  git config core.hooksPath .githooks
+if [ -x .venv/bin/idp ]; then IDP=.venv/bin/idp; else IDP=idp; fi
+exec "$IDP" catalog validate

@@ -1,0 +1,12 @@
+apiVersion: idp/v1
+kind: Service
+metadata:
+  name: greeter-web
+  description: Example web page that greets visitors using hello-api.
+  owner: randy
+  tags: [example, web]
+spec:
+  lifecycle: experimental
+  template: service-basic
+  environments: [dev, prod]
+  dependsOn: [hello-api]
